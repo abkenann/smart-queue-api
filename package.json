@@ -1,0 +1,19 @@
+{
+  "name": "smart-queue-api",
+  "version": "1.0.0",
+  "description": "Simple queue management API (Node.js + PostgreSQL)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test:concurrency": "node scripts/concurrency-test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

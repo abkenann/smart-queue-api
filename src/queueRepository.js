@@ -37,12 +37,7 @@ async function getById(id) {
   return rows[0] || null;
 }
 
-/**
- * Atomically calls the next waiting customer (Waiting -> Serving).
- * The row is locked with FOR UPDATE SKIP LOCKED, so two concurrent
- * calls can never pick the same customer: the second call skips the
- * locked row and takes the next one (or gets "queue empty").
- */
+
 async function callNext() {
   const client = await pool.connect();
   try {
@@ -78,7 +73,6 @@ async function callNext() {
   }
 }
 
-/** Serving -> Completed. Returns null if not found, false if not Serving. */
 async function complete(id) {
   const { rows } = await pool.query(
     `UPDATE customers SET status = 'Completed', completed_at = NOW()

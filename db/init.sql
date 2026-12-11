@@ -1,4 +1,3 @@
--- Smart Queue API schema
 DO $$ BEGIN
   CREATE TYPE customer_status AS ENUM ('Waiting', 'Serving', 'Completed');
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
